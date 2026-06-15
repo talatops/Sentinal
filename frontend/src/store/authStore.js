@@ -2,13 +2,23 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { authService } from '../services/auth';
 
+// Mock user for development bypass
+const MOCK_USER = {
+  id: 'dev-user-123',
+  username: 'dev-user',
+  email: 'dev@example.com',
+  name: 'Development User'
+};
+
+const MOCK_TOKEN = 'mock-access-token-development';
+
 const useAuthStore = create(
   persist(
     (set) => ({
-      user: null,
-      accessToken: null,
-      refreshToken: null,
-      isAuthenticated: false,
+      user: MOCK_USER,
+      accessToken: MOCK_TOKEN,
+      refreshToken: 'mock-refresh-token',
+      isAuthenticated: true,
       
       login: async (username, password) => {
         try {
